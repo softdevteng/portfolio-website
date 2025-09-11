@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Developer Portfolio — Daniel Kamau</title>
     <meta name="description" content="Portfolio of Daniel Kamau — software developer. Projects, skills, contact." />
+    <meta property="og:title" content="Daniel Kamau — Software Developer Portfolio" />
+    <meta property="og:description" content="Portfolio of Daniel Kamau — software developer. Projects, skills, contact." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/og-image.png" />
+    <link rel="icon" href="assets/favicon.ico" />
     <link rel="stylesheet" href="assets/styles.css" />
     <style>
         :root{
@@ -37,6 +39,12 @@
         footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
         .filters{display:flex;gap:8px;flex-wrap:wrap}
         input[type="search"]{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#071020;color:inherit}
+        .tech-stack{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+        .stack-icon{width:32px;height:32px;display:inline-block}
+        /* Testimonials CSS removed */
+        .certs{margin:16px 0 0 0}
+        .cert{background:#07192b;padding:8px 12px;border-radius:8px;display:inline-block;margin:0 8px 8px 0;font-size:13px;color:var(--muted)}
+        .vcard-link{color:var(--accent);font-size:13px;text-decoration:underline;margin-left:8px}
         @media(min-width:760px){ header h1{font-size:22px} .hero{display:flex;justify-content:space-between;align-items:center} }
     </style>
 </head>
@@ -44,7 +52,7 @@
     <div class="wrap">
         <header>
             <div class="brand">
-                <div class="logo">DK</div>
+                <div class="logo" aria-label="Daniel Kamau Logo">DK</div>
                 <div>
                     <h1>Daniel Kamau — Software Developer</h1>
                     <p class="lead">Full Stack Developer • Backend • Cloud — building scalable web apps</p>
@@ -60,7 +68,7 @@
                 <div>
                     <h2 style="margin:0 0 6px">Hi — I'm Daniel Kamau</h2>
                     <p class="lead" style="margin-bottom:8px">I build reliable, user-centered web applications with a focus on clean code, scalability, and modern deployment practices.</p>
-                    <div class="skills">
+                    <div class="skills" aria-label="Skills">
                         <div class="chip">JavaScript</div>
                         <div class="chip">TypeScript</div>
                         <div class="chip">Vue.js</div>
@@ -70,6 +78,17 @@
                         <div class="chip">MySQL</div>
                         <div class="chip">AWS</div>
                         <div class="chip">Git</div>
+                    </div>
+                    <div class="tech-stack" aria-label="Tech Stack">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg" alt="AWS" class="stack-icon" />
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" class="stack-icon" />
                     </div>
                 </div>
                 <div style="min-width:180px;text-align:right">
@@ -82,8 +101,8 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
                     <h2 style="margin:0;font-size:16px">Selected Projects</h2>
                     <div style="display:flex;gap:8px">
-                        <input id="search" type="search" placeholder="Search projects" />
-                        <select id="filter">
+                        <input id="search" type="search" placeholder="Search projects" aria-label="Search projects" />
+                        <select id="filter" aria-label="Filter projects">
                             <option value="">All</option>
                             <option>Web</option>
                             <option>API</option>
@@ -93,42 +112,31 @@
                 </div>
 
                 <div class="projects" id="projects">
-                    <!-- Inventory Management System -->
                     <article class="card" data-type="Web" data-title="Inventory Management System">
                         <h3>Inventory Management System</h3>
-                        <p>A role-based inventory platform with customer, seller, and admin dashboards. Built with React (frontend) and PHP/MySQL (backend).</p>
-                        <div class="tags">
-                            <div class="tag">React</div><div class="tag">PHP</div><div class="tag">MySQL</div>
-                        </div>
-                        <div style="margin-top:10px;display:flex;gap:8px">
-                            <a class="btn" href="https://example.com/inventory" target="_blank">Live</a>
-                            <a class="btn" href="https://github.com/danielkamau/inventory-system" target="_blank" style="background:#263544">Code</a>
-                        </div>
+                        <p style="color:var(--muted);font-size:13px;margin:6px 0 0">A role-based inventory platform with customer, seller, and admin dashboards. Built with React (frontend) and PHP/MySQL (backend).</p>
                     </article>
 
-                    <!-- E-commerce Store -->
                     <article class="card" data-type="Web" data-title="E-commerce Store">
                         <h3>E-commerce Store</h3>
-                        <p>A simple e-commerce platform built with Vue.js and MySQL. Features product management, shopping cart, and user authentication.</p>
-                        <div class="tags">
-                            <div class="tag">Vue.js</div><div class="tag">MySQL</div><div class="tag">Node.js</div>
-                        </div>
-                        <div style="margin-top:10px;display:flex;gap:8px">
-                            <a class="btn" href="https://example.com/store" target="_blank">Live</a>
-                            <a class="btn" href="https://github.com/danielkamau/ecommerce-store" target="_blank" style="background:#263544">Code</a>
-                        </div>
+                        <p style="color:var(--muted);font-size:13px;margin:6px 0 0">A simple e-commerce platform built with Vue.js and MySQL. Features product management, shopping cart, and user authentication.</p>
                     </article>
 
-                    <!-- Future Project Placeholder -->
                     <article class="card" data-type="Web" data-title="Upcoming Project">
                         <h3>Upcoming Project</h3>
-                        <p>More exciting projects will be added here as I continue building my portfolio. Stay tuned!</p>
-                        <div class="tags">
-                            <div class="tag">Full Stack</div>
-                            <div class="tag">CI/CD</div>
-                        </div>
+                        <p style="color:var(--muted);font-size:13px;margin:6px 0 0">More exciting projects will be added here as I continue building my portfolio. Stay tuned!.</p>
                     </article>
                 </div>
+            </section>
+
+            <section class="certs card">
+                <h3>Certifications & Achievements</h3>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+                    <a class="cert" href="https://www.credly.com/badges/ef1b5fd4-4d20-4184-ae27-dbeb2e4b16b3/public_url" target="_blank" rel="noopener">CCNA Badge 1</a>
+                    <a class="cert" href="https://www.credly.com/badges/7feccc63-a413-408a-ad83-5ceae2dcade6/public_url" target="_blank" rel="noopener">CCNA Badge 2</a>
+                    <a class="cert" href="https://www.credly.com/badges/ca6c5044-5c99-407b-85dc-acfc8771f8b4/public_url" target="_blank" rel="noopener">CCNA Badge 3</a>
+                </div>
+                <p style="color:var(--muted);margin-top:8px;font-size:13px">CCNA — Cisco Certified Network Associate: foundational networking skills in routing, switching, IP connectivity and basic network troubleshooting.</p>
             </section>
 
             <section id="about" class="card" style="margin-top:6px">
@@ -151,9 +159,12 @@
                 <p style="color:var(--muted)">Email: <a href="mailto:danielkamau.dev@gmail.com" style="color:var(--accent)">mwangiwakamau9@gmail.com</a></p>
                 <p style="color:var(--muted)">Or fill this quick form:</p>
                 <form action="https://formspree.io/f/your-form-id" method="POST">
-                    <input name="name" placeholder="Your name" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#071020;color:inherit;margin-bottom:8px">
-                    <input name="email" type="email" placeholder="Your email" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#071020;color:inherit;margin-bottom:8px">
-                    <textarea name="message" placeholder="Message" rows="4" style="width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:#071020;color:inherit;margin-bottom:8px"></textarea>
+                    <label for="name" style="display:none">Name</label>
+                    <input id="name" name="name" placeholder="Your name" required>
+                    <label for="email" style="display:none">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Your email" required>
+                    <label for="message" style="display:none">Message</label>
+                    <textarea id="message" name="message" placeholder="Message" rows="4" required></textarea>
                     <button class="btn" type="submit">Send</button>
                 </form>
             </section>
@@ -162,8 +173,8 @@
         <footer>
             <div>&copy; Daniel Kamau — <span style="color:var(--muted)">Last updated: 2025</span></div>
             <div style="display:flex;gap:8px">
-                <a href="https://github.com/danielkamau" style="color:var(--muted)">GitHub</a>
-                <a href="https://linkedin.com/in/danielkamau" style="color:var(--muted)">LinkedIn</a>
+                <a href="https://github.com/softdevteng" style="color:var(--muted)">GitHub</a>
+                <a href="https://www.linkedin.com/in/mwangi-kamau9504/" style="color:var(--muted)">LinkedIn</a>
             </div>
         </footer>
     </div>
